@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+httpx
+requests
+python-dotenv
+pydantic
+pymongo
+mongomock
+langchain-core
+langchain-openai
+# Strips GPS/EXIF from photos and draws demo sheets. Required.
+Pillow
+# Optional: lets import_irev.py read IReV sheets saved as PDF.
+pypdfium2

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Eagle Eye Reviewer Sign-in</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; background: var(--hero); padding: 16px; }
+    .box { width: min(400px, 100%); background: var(--panel); border-radius: 18px; padding: 28px; box-shadow: var(--shadow-pop); display: grid; gap: 14px; }
+    .box h1 { font: 700 24px var(--display); margin: 0; display: flex; gap: 10px; align-items: center; }
+    .box input { width: 100%; border: 1px solid var(--line-strong); background: var(--panel); border-radius: 10px; padding: 11px 12px; }
+  </style>
+</head>
+<body>
+  <form class="box" id="f">
+    <h1><svg width="32" height="32" viewBox="0 0 64 64"><path d="M4 32C12 18 22 12 32 12s20 6 28 20c-8 14-18 20-28 20S12 46 4 32z" fill="#0a7d4f"/><circle cx="32" cy="32" r="11" fill="#e7a90c"/><circle cx="32" cy="32" r="5" fill="#0c1a16"/></svg>Reviewer sign-in</h1>
+    <p class="muted" style="margin:0">Review flagged uploads and add IReV sheets.</p>
+    <div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required></div>
+    <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required></div>
+    <div class="err" id="e"></div>
+    <button class="btn primary" style="justify-content:center">Sign in</button>
+    <a href="/" class="muted" style="font-size:13px">← Public dashboard</a>
+  </form>
+  <script src="/static/js/config.js"></script>
+  <script>
+    document.getElementById("f").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      fetch((window.EE_API || "") + "/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: window.EE_API ? "omit" : "include",
+        body: JSON.stringify({ username: document.getElementById("u").value, password: document.getElementById("p").value }) })
+        .then(function (r) { return r.json().then(function (b) { if (!r.ok) throw new Error(b.detail || "Sign-in failed"); return b; }); })
+        .then(function (b) { try { sessionStorage.setItem("ee-token", b.token); } catch (e) {} location.href = "/admin"; })
+        .catch(function (err) { document.getElementById("e").textContent = err.message; });
+    });
+  </script>
+</body>
+</html>

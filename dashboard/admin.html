@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Eagle Eye Reviewer Console</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <style>
+    .rev { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .rev img { width: 120px; height: 150px; object-fit: cover; border-radius: 10px; background: var(--panel-2); cursor: zoom-in; }
+    .rev .acts { display: grid; gap: 6px; }
+    .rev ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+    @media (max-width: 680px) { .rev { grid-template-columns: 90px 1fr; } .rev img { width: 90px; height: 115px; } .rev .acts { grid-column: 1 / -1; grid-auto-flow: column; } }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="/"><svg viewBox="0 0 64 64"><path d="M4 32C12 18 22 12 32 12s20 6 28 20c-8 14-18 20-28 20S12 46 4 32z" fill="#0a7d4f"/><circle cx="32" cy="32" r="11" fill="#e7a90c"/><circle cx="32" cy="32" r="5" fill="#0c1a16"/></svg>Eagle Eye</a>
+    <span class="chip-elec">Reviewer console</span>
+    <nav><span class="chip-elec" id="who"></span><a href="/" class="hide-sm">Public site</a><a href="#" id="logout">Sign out</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap grid g-2b">
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Review queue</h2><p class="sub" id="qSub">Uploads the checks were unsure about. Accept to count one, reject or hide to drop it.</p></div>
+        <div class="right toolbar">
+          <select class="sel" id="fVerdict">
+            <option value="suspicious">Suspicious</option><option value="needs_review">Needs a check</option>
+            <option value="trusted">Verified</option><option value="">All verdicts</option>
+          </select>
+          <select class="sel" id="fState">
+            <option value="published">Live</option><option value="rejected">Rejected</option><option value="hidden">Hidden</option><option value="">Any status</option>
+          </select>
+        </div>
+      </div>
+      <div id="queue"></div>
+    </section>
+    <div class="grid" style="align-content:start">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Add an IReV sheet</h2><p class="sub">For a unit the importer missed. AI reads the numbers.</p></div></div>
+        <form id="irevForm" class="grid" style="gap:10px">
+          <input type="file" id="irevFile" accept="image/*" required>
+          <input class="search" id="irevCode" placeholder="Polling unit code, e.g. 29-30-05-004 (optional)">
+          <input class="search" id="irevUrl" placeholder="Link to the sheet on IReV (optional)">
+          <button class="btn primary">Read and save</button>
+          <div id="irevOut" class="hint"></div>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Export</h2><p class="sub">Every unit with IReV and citizen figures</p></div></div>
+        <button class="btn" id="exportBtn">⬇ Download CSV</button>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="lightbox" id="lightbox"><img alt="Sheet, enlarged"></div>
+<div class="toast" id="toast"></div>
+<script src="/static/js/config.js"></script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>
